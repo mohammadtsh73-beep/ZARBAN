@@ -1,4 +1,5 @@
 
+
 name: Build ZARBAN APK
 
 on:
@@ -19,6 +20,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+
+      - name: Create Android project files
+        run: flutter create --platforms=android .
 
       - name: Get packages
         run: flutter pub get
