@@ -1,12 +1,25 @@
+
+
 import 'package:flutter/material.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final phoneController = TextEditingController();
+  State<LoginScreen> createState() => _LoginScreenState();
+}
 
+class _LoginScreenState extends State<LoginScreen> {
+  final phoneController = TextEditingController();
+
+  @override
+  void dispose() {
+    phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF101010),
       body: Center(
@@ -39,13 +52,10 @@ class LoginScreen extends StatelessWidget {
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: 'شماره موبایل',
-                  hintStyle: const TextStyle(
-                    color: Colors.white54,
-                  ),
-                  prefixIcon: const Icon(
-                    Icons.phone,
-                    color: Colors.red,
-                  ),
+                  hintStyle:
+                      const TextStyle(color: Colors.white54),
+                  prefixIcon:
+                      const Icon(Icons.phone, color: Colors.red),
                   filled: true,
                   fillColor: const Color(0xFF252525),
                   border: OutlineInputBorder(
